@@ -27,3 +27,9 @@ ADVERT_RETRY = 60
 # "In range" while it answered within this long (tolerates two missed polls)
 IN_RANGE_MINUTES = 16
 READ_TIMEOUT = 15
+
+# Shared with elm327_ble: hass.data key holding the OBD dongles that want the
+# Bluetooth radio first; a reading waits up to PRIORITY_MAX_WAIT seconds for
+# it to empty (elm327_ble isn't required - with it absent nothing waits)
+PRIORITY_KEY = "ble_priority_devices"
+PRIORITY_MAX_WAIT = 90

@@ -30,6 +30,8 @@ from .const import (
     MODEL_BM6,
     NOTIFY_CHAR,
     POLL_MINUTES,
+    PRIORITY_KEY,
+    PRIORITY_MAX_WAIT,
     READ_TIMEOUT,
     WRITE_CHAR,
 )
@@ -89,9 +91,22 @@ class LeagendCoordinator(DataUpdateCoordinator[dict]):
                 f"leagend_ble {self.name} advertisement",
             )
 
+    async def _wait_for_priority(self) -> None:
+        """Let OBD dongles (elm327_ble) use the proxies first.
+
+        A car arriving wakes its battery monitor and its OBD dongle together;
+        the dongle only gets a short window, so it connects first. Gives up
+        waiting after PRIORITY_MAX_WAIT seconds.
+        """
+        for _ in range(PRIORITY_MAX_WAIT):
+            if not self.hass.data.get(PRIORITY_KEY):
+                return
+            await asyncio.sleep(1)
+
     async def _async_update_data(self) -> dict:
         """Take one reading; keep the previous one if it fails."""
         async with self._lock:
+            await self._wait_for_priority()
             self._last_attempt = dt_util.utcnow()
             try:
                 reading = await self._read()
