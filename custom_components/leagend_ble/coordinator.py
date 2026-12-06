@@ -30,6 +30,7 @@ from .const import (
     MODEL_BM6,
     NOTIFY_CHAR,
     POLL_MINUTES,
+    PRIORITY_GRACE,
     PRIORITY_KEY,
     PRIORITY_MAX_WAIT,
     READ_TIMEOUT,
@@ -96,8 +97,11 @@ class LeagendCoordinator(DataUpdateCoordinator[dict]):
 
         A car arriving wakes its battery monitor and its OBD dongle together;
         the dongle only gets a short window, so it connects first. Gives up
-        waiting after PRIORITY_MAX_WAIT seconds.
+        waiting after PRIORITY_MAX_WAIT seconds. Starts with a short grace
+        period: the dongle's first advertisement can arrive a moment after
+        the monitor's, and it must get the chance to claim the radio.
         """
+        await asyncio.sleep(PRIORITY_GRACE)
         for _ in range(PRIORITY_MAX_WAIT):
             if not self.hass.data.get(PRIORITY_KEY):
                 return

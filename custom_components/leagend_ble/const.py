@@ -33,3 +33,5 @@ READ_TIMEOUT = 15
 # it to empty (elm327_ble isn't required - with it absent nothing waits)
 PRIORITY_KEY = "ble_priority_devices"
 PRIORITY_MAX_WAIT = 90
+# ...after first giving a just-arrived dongle this long to claim it (seconds)
+PRIORITY_GRACE = 8
