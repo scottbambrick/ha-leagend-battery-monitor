@@ -1,6 +1,9 @@
 {
   "domain": "leagend_ble",
   "name": "Leagend Battery Monitor (BM2/BM6)",
+  "categories": [
+    "vehicles_transport.cars_evs"
+  ],
   "codeowners": [
     "@scottbambrick"
   ],
